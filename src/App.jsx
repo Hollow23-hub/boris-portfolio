@@ -119,6 +119,74 @@ const projects = [
   },
 ];
 
+const projectCases = {
+  salomon: {
+    tech: ['React', 'TypeScript', 'Shopify Hydrogen', 'GraphQL', 'CSS'],
+    es: {
+      role: 'Desarrollo de tienda Shopify e investigación técnica',
+      development: 'La tienda utiliza Shopify Hydrogen y GraphQL para buscar repuestos por número de parte y navegar por categorías y subcategorías. El carrito detecta si un pedido combina piezas que admiten envío con otras de retiro exclusivo. Antes de pagar, el comprador puede elegir retirar todo en tienda o conservar solo las piezas de una modalidad.',
+      contribution: 'Investigué cómo clasificar los productos en Shopify según su modalidad de entrega para que la tienda pudiera detectar esa combinación. También trabajé en la búsqueda predictiva, la organización de colecciones y el manejo del depósito reembolsable asociado a ciertas piezas.',
+    },
+    en: {
+      role: 'Shopify storefront development and technical research',
+      development: 'The store uses Shopify Hydrogen and GraphQL to find truck parts by part number and browse categories and subcategories. The cart detects orders with both shippable and pickup-only items. Before checkout, shoppers can choose store pickup for the whole order or keep only the items for one delivery method.',
+      contribution: 'I researched how to classify products in Shopify by delivery method so the store could detect mixed carts. I also worked on predictive search, collection organization, and handling the refundable deposit required for certain parts.',
+    },
+  },
+  checkrent: {
+    tech: ['WordPress', 'WooCommerce', 'PHP', 'JavaScript'],
+    es: {
+      role: 'Desarrollo de funcionalidades de alquiler',
+      development: 'CheckRent conecta a propietarios y huéspedes en una plataforma de alquileres temporales. Un tema hijo de WordPress permite personalizar los formularios y el calendario de reservas. WooCommerce gestiona el flujo de pago y los correos de pedido.',
+      contribution: 'Desarrollé formularios y flujos para propietarios y reservas. Validé que la salida fuera posterior a la entrada y que el calendario impidiera seleccionar fechas pasadas. También trabajé en la integración de pagos, las plantillas de correo de WooCommerce y el selector de idioma.',
+    },
+    en: {
+      role: 'Rental platform feature development',
+      development: 'CheckRent connects property owners and guests on a short-term rental platform. A WordPress child theme customizes the forms and booking calendar. WooCommerce handles the payment flow and order emails.',
+      contribution: 'I built owner and booking workflows and forms. I added date validation so checkout dates follow check-in dates and guests cannot select past dates. I also worked on the payment integration, WooCommerce email templates, and language selector.',
+    },
+  },
+  parecefacil: {
+    es: {
+      role: 'Desarrollo de funcionalidades en Shopify',
+      development: 'La tienda combina el contenido de una marca deportiva con un catálogo organizado por categorías. El recorrido de compra conecta la navegación por productos y la búsqueda con el carrito y el checkout de Shopify.',
+      contribution: 'Como desarrollador junior, trabajé en la presentación del catálogo con React y Tailwind CSS y en las operaciones que conectan la selección de productos, el carrito y el checkout.',
+    },
+    en: {
+      role: 'Shopify feature development',
+      development: 'The store combines fitness brand content with a product catalog organized by category. The shopping flow connects browsing and search to the cart and Shopify checkout.',
+      contribution: 'As a junior developer, I worked on the catalog interface with React and Tailwind CSS and on the operations connecting product selection, the cart, and checkout.',
+    },
+  },
+  mag: {
+    tech: ['Astro', 'Tailwind CSS', 'TypeScript', 'Arca / Sveltia CMS', 'Cloudflare Workers', 'Cloudflare R2'],
+    href: 'https://mag-builders.com/',
+    es: {
+      role: 'Frontend original y mejoras en la versión actual',
+      development: 'El sitio migró de Next.js y Sanity a páginas estáticas en Astro con Tailwind CSS. Arca, con Sveltia CMS, permite editar el contenido. Cloudflare Workers sirve las páginas y las galerías cargan sus fotos y videos desde R2.',
+      contribution: 'Construí el frontend original en Next.js e integré Sanity y el correo. En la versión Astro, hice editables en Arca las fichas de los proyectos, corregí la lectura de tipos de video en el editor y ajusté la sección de servicios para que sus textos se vieran completos en móvil.',
+    },
+    en: {
+      role: 'Original frontend development and improvements to the current site',
+      development: 'The site moved from Next.js and Sanity to static Astro pages styled with Tailwind CSS. Arca provides content editing through Sveltia CMS. Cloudflare Workers serves the pages, and galleries load their photos and videos from R2.',
+      contribution: 'I built the original Next.js frontend and integrated Sanity and email. In the Astro version, I made project facts editable in Arca, fixed how the editor recognizes video sources, and updated the services section so its full descriptions are visible on mobile.',
+    },
+  },
+  gaby: {
+    tech: ['Shopify Hydrogen', 'React', 'TypeScript', 'Builder.io', 'Tailwind CSS'],
+    es: {
+      role: 'Soporte y mantenimiento del sitio',
+      development: 'El sitio reúne tienda, eventos y contenido para miembros. Shopify Hydrogen sostiene la tienda y Builder.io permite actualizar publicaciones y recursos editoriales sin rehacer las páginas.',
+      contribution: 'Publiqué cada mes encuentros, artículos y fondos descargables. También ajusté la presentación de contenido y mejoré los mensajes de error y el flujo de cancelación de suscripciones desde la cuenta.',
+    },
+    en: {
+      role: 'Site support and maintenance',
+      development: 'The site brings together a store, events, and members-only content. Shopify Hydrogen powers the storefront, while Builder.io lets the team update editorial content and resources without rebuilding pages.',
+      contribution: 'I published events, articles, and downloadable wallpapers each month. I also refined how content is displayed and improved account error messages and the subscription cancellation flow.',
+    },
+  },
+};
+
 const copy = {
   es: {
     metaDescription: 'Portafolio de Boris Beltrán, ingeniero informático especializado en frontend, e-commerce y productos web.',
@@ -130,11 +198,19 @@ const copy = {
     seeProjects: 'VER PROYECTOS', resumeCta: 'DESCARGAR CV', availability: 'Disponible para oportunidades remotas y proyectos de producto',
     stats: [['3+', 'Años de experiencia'], ['5', 'Proyectos'], ['2', 'Certificaciones']],
     selected: 'PROYECTOS DESTACADOS', objective: 'Objetivo', contribution: 'Mi aporte', visit: 'Visitar proyecto', internal: 'Proyecto privado / local',
-    experience: 'EXPERIENCIA', experienceRole: 'Desarrollador frontend con participación full-stack',
-    experienceBody: 'Desarrollo de interfaces para e-commerce, plataformas de servicios y sitios corporativos. Integración con Shopify, CMS, APIs, bases de datos y flujos operativos.', present: 'Aprox. 3 años',
+    caseLabel: 'Detrás del proyecto',
+    caseDevelopment: 'Cómo se desarrolló',
+    caseOpen: 'Ver detalles',
+    caseClose: 'Ocultar detalles',
+    experience: 'EXPERIENCIA',
+    career: [
+      { dates: 'Feb. 2024 – actualidad', role: 'Ingeniero de software junior / Desarrollador frontend', organization: 'LCC OpenTech · Remoto', description: 'Desarrollo de tiendas, plataformas de servicios y sitios corporativos con React, Next.js, TypeScript y Shopify Hydrogen. Participación en catálogos, carritos, reservas e integraciones con CMS y APIs.' },
+      { dates: 'Feb. 2022 – abr. 2022', role: 'Pasante de Ingeniería Informática', organization: 'Universidad Católica Andrés Bello · Extensión Guayana', description: 'Desarrollé módulos para gestionar el servicio comunitario en una aplicación de escritorio con React, Electron, Node.js y MySQL. Incluí carga de archivos Excel y PDF y generación de reportes.' },
+    ],
     stack: 'MI STACK', education: 'FORMACIÓN', degree: 'Ingeniería Informática', university: 'Universidad Católica Andrés Bello · Extensión Guayana',
     certs: 'CERTIFICACIONES', thesis: 'TESIS UNIVERSITARIA', thesisTitle: 'Análisis de sentimientos en Instagram',
-    thesisBody: 'Sistema en React y Python que utiliza un modelo preentrenado para categorizar sentimientos a partir de comentarios en publicaciones de Instagram.',
+    thesisDates: 'Dic. 2022 – nov. 2023',
+    thesisBody: 'Proyecto de grado de la UCAB. Desarrollé un panel con React, una API REST con Flask y una base de datos MySQL para analizar comentarios de Instagram con un modelo preentrenado y visualizar métricas de interacción.',
     contactLabel: 'HABLEMOS', contactTitle: '¿TIENES UN PROYECTO\nEN MENTE?',
     contactBody: 'Estoy abierto a oportunidades frontend, colaboraciones full-stack y proyectos donde el producto, el rendimiento y una buena experiencia de usuario importen.',
     contactOpen: 'DISPONIBLE PARA',
@@ -152,11 +228,19 @@ const copy = {
     seeProjects: 'VIEW PROJECTS', resumeCta: 'DOWNLOAD CV', availability: 'Available for remote opportunities and product work',
     stats: [['3+', 'Years of experience'], ['5', 'Projects'], ['2', 'Certifications']],
     selected: 'SELECTED PROJECTS', objective: 'Objective', contribution: 'My contribution', visit: 'Visit project', internal: 'Private / local project',
-    experience: 'EXPERIENCE', experienceRole: 'Frontend developer with full-stack participation',
-    experienceBody: 'Interface development for e-commerce, service platforms, and corporate sites. Integration with Shopify, CMS platforms, APIs, databases, and operational flows.', present: 'Approx. 3 years',
+    caseLabel: 'Behind the project',
+    caseDevelopment: 'How it was built',
+    caseOpen: 'View details',
+    caseClose: 'Hide details',
+    experience: 'EXPERIENCE',
+    career: [
+      { dates: 'Feb. 2024 – present', role: 'Junior Software Engineer / Frontend Developer', organization: 'LCC OpenTech · Remote', description: 'Build e-commerce storefronts, service platforms, and corporate sites with React, Next.js, TypeScript, and Shopify Hydrogen. Contribute to catalogs, carts, reservations, and CMS and API integrations.' },
+      { dates: 'Feb. 2022 – Apr. 2022', role: 'Informatics Engineering Intern', organization: 'Universidad Católica Andrés Bello · Guayana Campus', description: 'Developed modules for a desktop app that tracks university community service using React, Electron, Node.js, and MySQL. Added Excel and PDF uploads and report generation.' },
+    ],
     stack: 'MY STACK', education: 'EDUCATION', degree: 'Informatics Engineering', university: 'Universidad Católica Andrés Bello · Guayana Campus',
     certs: 'CERTIFICATIONS', thesis: 'UNIVERSITY THESIS', thesisTitle: 'Instagram sentiment analysis',
-    thesisBody: 'React and Python system using a pretrained model to categorize sentiment from comments on Instagram posts.',
+    thesisDates: 'Dec. 2022 – Nov. 2023',
+    thesisBody: 'UCAB degree project. I built a React dashboard, a Flask REST API, and a MySQL database to analyze Instagram comments with a pretrained sentiment model and visualize engagement metrics.',
     contactLabel: 'LET’S TALK', contactTitle: 'HAVE A PROJECT\nIN MIND?',
     contactBody: 'I am open to frontend opportunities, full-stack collaboration, and projects where product thinking, performance, and user experience matter.',
     contactOpen: 'OPEN TO',
@@ -344,6 +428,50 @@ function Preloader({ onComplete }) {
   );
 }
 
+function ProjectCaseStudy({ projectId, projectName, development, contribution, t }) {
+  const [expanded, setExpanded] = useState(true);
+  const titleId = `case-study-${projectId}-title`;
+  const panelId = `case-study-${projectId}-content`;
+
+  return (
+    <section className="case-study" aria-labelledby={titleId}>
+      <h4 id={titleId}>
+        <button
+          type="button"
+          className="case-study-toggle"
+          aria-label={`${t.caseLabel} · ${projectName} · ${expanded ? t.caseClose : t.caseOpen}`}
+          aria-expanded={expanded}
+          aria-controls={panelId}
+          onClick={() => setExpanded((open) => !open)}
+        >
+          <span>{t.caseLabel}</span>
+          <span className="case-study-action">
+            {expanded ? t.caseClose : t.caseOpen}
+            <ArrowDown size={17} aria-hidden="true" />
+          </span>
+        </button>
+      </h4>
+      <div
+        id={panelId}
+        className="case-study-panel"
+        inert={!expanded}
+        onTransitionEnd={(event) => {
+          if (event.target === event.currentTarget && event.propertyName === 'grid-template-rows') {
+            ScrollTrigger.refresh();
+          }
+        }}
+      >
+        <div className="case-study-clip">
+          <div className="case-study-content">
+            <div><h5>{t.caseDevelopment}</h5><p>{development}</p></div>
+            <div><h5>{t.contribution}</h5><p>{contribution}</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function App() {
   const [language, setLanguage] = useState('en');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -456,11 +584,13 @@ export function App() {
         });
       });
 
-      gsap.utils.toArray('.project-image img').forEach((image) => {
-        gsap.fromTo(image, { scale: 1.09 }, {
-          scale: 1,
-          ease: 'none',
-          scrollTrigger: { trigger: image, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
+      gsap.utils.toArray('.project').forEach((project) => {
+        gsap.from(project, {
+          y: 16,
+          opacity: 0.45,
+          duration: 0.55,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: project, start: 'top 94%', once: true },
         });
       });
     }, shellRef);
@@ -519,23 +649,47 @@ export function App() {
         <section className="projects section-pad" id="projects">
           <div className="section-heading" data-reveal><span className="asterisk">✳</span><h2>{t.selected}</h2></div>
           <div className="project-list">
-            {projectContent.map((project, index) => (
-              <article className="project" key={project.id} data-reveal>
-                <span className="project-number">_{String(index + 1).padStart(2, '0')}.</span>
-                <div className="project-title-block"><p>{project.eyebrowText}</p><h3>{project.name}</h3><div className="tech-list">{project.tech.map((item) => <span key={item}>{item}</span>)}</div></div>
-                <div className="project-details">
-                  <div><b>{t.objective}</b><p>{project.descriptionText}</p></div><div><b>{t.contribution}</b><p>{project.roleText}</p></div>
-                  {project.href ? <ExternalLink href={project.href} className="project-link">{t.visit}<ArrowUpRight size={16} /></ExternalLink> : <span className="project-private">{t.internal}</span>}
-                </div>
-                <div className="project-image"><img src={project.image} alt={project.imageAlt || `${project.name} — ${t.projectScreenshot}`} loading="lazy" /></div>
-              </article>
-            ))}
+            {projectContent.map((project, index) => {
+              const caseData = projectCases[project.id];
+              const projectCase = caseData?.[language];
+              const technologies = caseData?.tech ?? project.tech;
+              const projectUrl = caseData?.href ?? project.href;
+              return (
+                <article className="project" key={project.id}>
+                  <span className="project-number">_{String(index + 1).padStart(2, '0')}.</span>
+                  <div className="project-title-block"><p>{project.eyebrowText}</p><h3>{project.name}</h3><div className="tech-list">{technologies.map((item) => <span key={item}>{item}</span>)}</div></div>
+                  <div className="project-details">
+                    <div><b>{t.objective}</b><p>{project.descriptionText}</p></div>
+                    <div><b>{t.contribution}</b><p>{projectCase?.role ?? project.roleText}</p></div>
+                    {projectUrl ? <ExternalLink href={projectUrl} className="project-link">{t.visit}<ArrowUpRight size={16} /></ExternalLink> : <span className="project-private">{t.internal}</span>}
+                  </div>
+                  <div className="project-image"><img src={project.image} alt={project.imageAlt || `${project.name} — ${t.projectScreenshot}`} loading="lazy" /></div>
+                  {projectCase && (
+                    <ProjectCaseStudy
+                      projectId={project.id}
+                      projectName={project.name}
+                      development={projectCase.development}
+                      contribution={projectCase.contribution}
+                      t={t}
+                    />
+                  )}
+                </article>
+              );
+            })}
           </div>
         </section>
 
         <section className="profile-grid section-pad" id="experience">
-          <article className="profile-panel experience-panel" data-reveal>
-            <div className="panel-heading"><Briefcase size={22} /><h2>{t.experience}</h2></div><p className="company">LCC OPENTECH</p><h3>{t.experienceRole}</h3><span className="period">{t.present}</span><p>{t.experienceBody}</p>
+          <article className="profile-panel experience-panel">
+            <div className="panel-heading"><Briefcase size={22} /><h2>{t.experience}</h2></div>
+            <ol className="career-timeline">
+              {t.career.map(({ dates, role, organization, description }) => (
+                <li key={dates}>
+                  <p className="entry-date">{dates}</p>
+                  <div><h3>{role}</h3><p className="company">{organization}</p><p>{description}</p></div>
+                </li>
+              ))}
+            </ol>
           </article>
           <article className="profile-panel stack-panel" id="stack" data-reveal>
             <div className="panel-heading"><span className="code-mark">&lt;/&gt;</span><h2>{t.stack}</h2></div>
@@ -550,7 +704,7 @@ export function App() {
             <div className="credential"><strong>Introducción a los Algoritmos de Ray Tracing y Path Tracing</strong><span>EVI / UCAB · 2017</span></div>
           </article>
           <article className="profile-panel thesis-panel" data-reveal>
-            <div className="panel-heading"><span className="code-mark">AI</span><h2>{t.thesis}</h2></div><h3>{t.thesisTitle}</h3><p>{t.thesisBody}</p><div className="tech-list"><span>React</span><span>Python</span><span>NLP</span></div>
+            <div className="panel-heading"><span className="code-mark">AI</span><h2>{t.thesis}</h2></div><h3>{t.thesisTitle}</h3><p className="entry-date">{t.thesisDates}</p><p>{t.thesisBody}</p><div className="tech-list"><span>React</span><span>Python</span><span>Flask</span><span>MySQL</span><span>NLP</span></div>
           </article>
         </section>
 
